@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://20fpn5iwrx5b"
+path="res://.godot/imported/hold the line.ogg-e81254ce80b8067a5a43dabe2b8fd622.oggvorbisstr"
+
+[deps]
+
+source_file="res://hold the line.ogg"
+dest_files=["res://.godot/imported/hold the line.ogg-e81254ce80b8067a5a43dabe2b8fd622.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

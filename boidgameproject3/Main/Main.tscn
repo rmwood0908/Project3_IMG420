@@ -1,0 +1,61 @@
+[gd_scene load_steps=7 format=3 uid="uid://bykuldk3tk6sj"]
+
+[ext_resource type="Script" uid="uid://b5tl22gujwroa" path="res://Main/GameManager.cs" id="1_amygn"]
+[ext_resource type="PackedScene" uid="uid://dlxyyvk3315e5" path="res://player.tscn" id="1_lxy7q"]
+[ext_resource type="Script" uid="uid://b7kbk646fwuog" path="res://FlockManager.cs" id="2_83ytx"]
+[ext_resource type="PackedScene" uid="uid://blgg6vwrkm2ld" path="res://Boid.tscn" id="3_ps1la"]
+[ext_resource type="FontFile" uid="uid://7f6po134itwa" path="res://Retro Gaming.ttf" id="4_6aewd"]
+[ext_resource type="AudioStream" uid="uid://20fpn5iwrx5b" path="res://hold the line.ogg" id="6_u2i7p"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_amygn")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_direction = 1
+offset_left = -1851.0
+offset_top = -1626.0
+offset_right = 3697.0
+offset_bottom = 2597.0
+color = Color(0.10595975, 0.015545222, 0.11760097, 1)
+
+[node name="flockManager" type="Node2D" parent="."]
+script = ExtResource("2_83ytx")
+BoidScene = ExtResource("3_ps1la")
+BoidCount = 65
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="timeLabel" type="Label" parent="UI"]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 85.0
+offset_bottom = 43.0
+text = "Time: 60"
+
+[node name="scoreLabel" type="Label" parent="UI"]
+offset_left = 20.0
+offset_top = 50.0
+offset_right = 108.0
+offset_bottom = 100.0
+theme_override_colors/font_color = Color(1, 0.060000002, 0.060000002, 1)
+text = "Health: 100"
+
+[node name="titleLabel" type="Label" parent="UI"]
+offset_left = 127.0
+offset_top = 1.0
+offset_right = 595.0
+offset_bottom = 83.0
+theme_override_colors/font_color = Color(0.3256, 0.87076014, 0.88, 1)
+theme_override_fonts/font = ExtResource("4_6aewd")
+theme_override_font_sizes/font_size = 64
+text = "BOID SWARM"
+horizontal_alignment = 1
+
+[node name="Player" parent="." instance=ExtResource("1_lxy7q")]
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+position_smoothing_enabled = true
+
+[node name="BackgroundMusic" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_u2i7p")
+autoplay = true
